@@ -1,0 +1,31 @@
+/* Tokens del design system Devstilando.
+   Van acotados a .dv-root para no chocar con las variables de shadcn (--accent, --border...). */
+.dv-root {
+  --paper: #F3F1EC; --paper-raised: #FBFAF7; --paper-sunken: #E8E5DD;
+  --ink: #0F0F0D; --ink-muted: #4F4D47; --ink-subtle: #66635C;
+  --line: #CFCAC0; --line-strong: #0F0F0D;
+  --inverse: #0F0F0D; --on-inverse: #F3F1EC; --on-inverse-muted: #A9A59C;
+  --accent: #E07B20; --accent-ink: #A14E0B; --on-accent: #0F0F0D; --accent-soft: #F7E2CC; --accent-on-inverse: #E07B20;
+  --focus: #B85A0E; --focus-on-inverse: #E07B20;
+  --success: #1E6B45; --success-soft: #E3F0E8; --error: #B42318; --error-soft: #FBE4E0;
+  --warning: #8A5A00; --warning-soft: #F6EBD2; --info: #1F57A8; --info-soft: #E1EAF7;
+  --code-bg: #0F0F0D; --code-ink: #F3F1EC; --code-comment: #8F8B83; --code-keyword: #F08A2C; --code-string: #C9C4B8; --code-number: #F3F1EC;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px; --space-11: 192px;
+  --radius-0: 0; --radius-xs: 2px; --radius-pill: 999px; --shadow-offset: 4px 4px 0 0 #0F0F0D;
+  --z-nav: 100; --z-toast: 300; --z-modal: 400; --z-tooltip: 500;
+  --font-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.dv-root[data-theme="dark"] {
+  --paper: #0F0F0D; --paper-raised: #171715; --paper-sunken: #1F1F1C;
+  --ink: #F3F1EC; --ink-muted: #B3AFA6; --ink-subtle: #8F8B83;
+  --line: #34322E; --line-strong: #F3F1EC;
+  --inverse: #F3F1EC; --on-inverse: #0F0F0D; --on-inverse-muted: #4F4D47;
+  --accent: #F08A2C; --accent-ink: #F59E4C; --on-accent: #0F0F0D; --accent-soft: #2E1D0C; --accent-on-inverse: #A14E0B;
+  --focus: #F59E4C; --focus-on-inverse: #A14E0B;
+  --success: #5CC98F; --success-soft: #12281C; --error: #FF8A7A; --error-soft: #2E1512;
+  --warning: #E8B53A; --warning-soft: #2B2210; --info: #86B4F5; --info-soft: #14213A;
+  --code-bg: #0A0A09; --shadow-offset: 4px 4px 0 0 #F3F1EC;
+}

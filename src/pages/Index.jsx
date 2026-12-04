@@ -1,52 +1,98 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Header } from '@/components/Header';
+import { Hero } from '@/components/Hero';
+import { Stats } from '@/components/Stats';
+import { Story } from '@/components/Story';
+import { Process } from '@/components/Process';
+import { Services } from '@/components/Services';
+import { Why } from '@/components/Why';
+import { Clients } from '@/components/Clients';
+import { Contact } from '@/components/Contact';
+import { content } from '@/lib/content';
 
-import { useState, useEffect } from 'react';
-import NavigationMenu from '@/components/NavigationMenu';
-import HeroSection from '@/components/HeroSection';
-import AboutSection from '@/components/AboutSection';
-import ServicesSection from '@/components/ServicesSection';
-import ExperienceSection from '@/components/ExperienceSection';
-import ClientsSection from '@/components/ClientsSection';
-import ContactSection from '@/components/ContactSection';
-import Footer from '@/components/Footer';
-import { useSearchParams, useNavigate } from "react-router-dom";
-import { useToast } from "@/components/ui/use-toast";
+const NOTICE_MS = 6000;
 
-const translations = {
-  en: {
-    messageSentSuccess: "Your message was sent! We'll reach out shortly",
-  },
-  es: {
-    messageSentSuccess: "¡Mensaje enviado! Te contactaremos pronto",
-  },
+const detectLanguage = () => {
+  const lang = (navigator.language || '').toLowerCase();
+  return lang.startsWith('es') ? 'es' : 'en';
+};
+
+const readTheme = () => {
+  try {
+    return localStorage.getItem('dv-theme') === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
 };
 
 const Index = () => {
-  const [language, setLanguage] = useState('es');
+  const [language, setLanguage] = useState(detectLanguage);
+  const [theme, setTheme] = useState(readTheme);
+  const [showNotice, setShowNotice] = useState(false);
   const [searchParams] = useSearchParams();
-  const { toast } = useToast();
   const navigate = useNavigate();
+  const t = content[language];
 
   useEffect(() => {
-    const t = translations[language];
+    document.documentElement.lang = language;
+  }, [language]);
 
-    if (searchParams.get("messageSent") === "success") {
-      toast({
-        title: t.messageSentSuccess
-      });
-      navigate("/");
+  // Redirección de formsubmit.co: /?messageSent=success
+  useEffect(() => {
+    if (searchParams.get('messageSent') === 'success') {
+      setShowNotice(true);
+      navigate('/', { replace: true });
     }
-  }, [searchParams, toast, language, navigate]);
+  }, [searchParams, navigate]);
+
+  useEffect(() => {
+    if (!showNotice) return undefined;
+    const timer = setTimeout(() => setShowNotice(false), NOTICE_MS);
+    return () => clearTimeout(timer);
+  }, [showNotice]);
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem('dv-theme', next);
+    } catch {
+      // sin almacenamiento: el tema solo dura la sesión
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <NavigationMenu language={language} onLanguageChange={setLanguage} />
-      <HeroSection language={language} />
-      <AboutSection language={language} />
-      <ServicesSection language={language} />
-      <ExperienceSection language={language} />
-      <ClientsSection language={language} />
-      <ContactSection language={language} />
-      <Footer language={language} />
+    <div className="dv dv-root" data-theme={theme}>
+      <Header
+        t={t}
+        language={language}
+        onLanguageChange={setLanguage}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+      {showNotice && (
+        <div className="dvl-notice">
+          <div className="dv-toast dv-toast--success" role="status">
+            <span className="dv-toast__mark" aria-hidden="true" />
+            <div>
+              <p className="dv-label">{t.sent.label}</p>
+              <p className="dv-toast__title">{t.sent.title}</p>
+            </div>
+            <button type="button" className="dv-toast__x" aria-label={t.sent.close} onClick={() => setShowNotice(false)}>✕</button>
+          </div>
+        </div>
+      )}
+      <main>
+        <Hero t={{ ...t.hero }} />
+        <Stats t={t.stats} />
+        <Story t={t.story} />
+        <Process t={t.process} />
+        <Services t={t.services} batchPrefix={language === 'es' ? 'Lote' : 'Batch'} />
+        <Why t={t.why} />
+        <Clients t={t.clients} />
+        <Contact t={t.contact} footer={t.footer} />
+      </main>
     </div>
   );
 };
