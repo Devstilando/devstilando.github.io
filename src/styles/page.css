@@ -24,7 +24,7 @@
 .dvl-mobile__item { border-bottom: 1px solid var(--line); }
 .dvl-mobile__link { display: block; padding: 16px 0; color: var(--ink) !important; text-decoration: none; font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
 .dvl-mobile__cta { padding-top: 24px; }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .dvl-links, .dvl-cta { display: none !important; }
   .dvl-menu { display: inline-flex; }
 }
@@ -102,10 +102,49 @@
 .dv-root .dv-logo { color: var(--ink); }
 .dv-root .dv-inverse .dv-logo { color: var(--on-inverse); }
 .dv-label--tight { margin: 0 0 8px; }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .dvl-header__bar { gap: 12px; }
   .dvl-actions { gap: 8px; }
   .dvl-theme__text { display: none; }
   .dvl-actions .dv-btn--sm { padding: 0 12px; }
+  .dvl-actions .dv-btn--sm { --h: 44px; min-width: 44px; }
+  .dvl-menu { min-width: 44px; justify-content: center; }
+  .dvl-lang__option { padding: 14px 16px; }
+  .dvl-mobile { max-height: calc(100vh - 72px); overflow-y: auto; }
+}
+@media (max-width: 899px) {
   .dvl-contact__body { gap: 40px; }
+}
+
+/* Móvil: tamaños táctiles (44px), logo del hero acotado y menos aire vertical */
+.dvl-hero__mark .dv-logo { font-size: clamp(72px, 22vw, 150px) !important; }
+@media (max-width: 899px) {
+  .dv-section { padding: 64px 0; }
+  .dv-section--hero { padding-top: 40px; }
+  .dv-section--flush { padding-top: 0; }
+  .dv-title { margin-bottom: 40px; }
+  .dvl-hero { gap: 32px; }
+  .dvl-hero__mark { justify-content: flex-start; flex-basis: auto; }
+  .dvl-chips { margin-top: 40px; }
+  .dvl-footer__rule { margin-top: 64px; }
+  .dvl-footer__link { display: inline-block; padding: 14px 0; }
+  .dvl-contact__info a.dvl-contact__value { display: inline-block; padding: 10px 0; }
+  .dvl-notice { top: 80px; }
+}
+@media (max-width: 479px) {
+  .dvl-header__bar { gap: 8px; }
+  .dvl-header__bar .dv-logo { font-size: 17px !important; }
+  .dvl-actions { gap: 4px; }
+  .dvl-actions .dv-btn--sm { padding: 0 10px; }
+  .dvl-hero__actions .dv-btn { width: 100%; }
+  .dvl-form__actions .dv-btn { width: 100%; }
+  .dvl-contact__value { font-size: 20px; }
+  .dv-btn--lg { padding: 0 22px; }
+}
+.dvl-menu { white-space: nowrap; }
+@media (max-width: 599px) {
+  .dvl-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .dvl-client { padding: 20px 0; }
+  .dvl-client__logo { width: 100%; height: 64px; padding: 10px 14px; justify-content: center; }
+  .dvl-client__logo img { max-height: 36px; }
 }

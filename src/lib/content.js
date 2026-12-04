@@ -8,7 +8,7 @@ export const content = {
       { label: 'Clientes', href: '#clientes' },
       { label: 'Contacto', href: '#contacto' },
     ],
-    ui: { talk: 'Hablemos →', menu: 'Menú', close: 'Cerrar ✕', light: '◑ Claro', dark: '◐ Oscuro', home: 'Devstilando, ir al inicio' },
+    ui: { talk: 'Hablemos →', menu: 'Menú', close: 'Cerrar menú', light: '◑ Claro', dark: '◐ Oscuro', home: 'Devstilando, ir al inicio' },
     hero: {
       eyebrow: 'Consultoría cloud · AWS · GCP · Azure · CDMX',
       title1: 'Tecnología',
@@ -114,7 +114,7 @@ export const content = {
       { label: 'Clients', href: '#clientes' },
       { label: 'Contact', href: '#contacto' },
     ],
-    ui: { talk: "Let's talk →", menu: 'Menu', close: 'Close ✕', light: '◑ Light', dark: '◐ Dark', home: 'Devstilando, go to top' },
+    ui: { talk: "Let's talk →", menu: 'Menu', close: 'Close menu', light: '◑ Light', dark: '◐ Dark', home: 'Devstilando, go to top' },
     hero: {
       eyebrow: 'Cloud consulting · AWS · GCP · Azure · CDMX',
       title1: 'Distilled',

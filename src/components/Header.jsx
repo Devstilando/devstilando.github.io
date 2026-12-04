@@ -66,9 +66,10 @@ export const Header = ({ t, language, onLanguageChange, theme, onToggleTheme }) 
             type="button"
             aria-expanded={menuOpen}
             aria-controls="menu-movil"
+            aria-label={menuOpen ? t.ui.close : t.ui.menu}
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? t.ui.close : t.ui.menu}
+            {menuOpen ? '✕' : t.ui.menu}
           </button>
         </div>
       </div>
