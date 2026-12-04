@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useMemo, useRef, useState } from 'react';
 import { MARK_PATH } from '@/lib/mark-path';
 
 export const cx = (...parts) => parts.filter(Boolean).join(' ');
 
-export const Mark = ({ style, title }) => (
+export const Mark = ({ style, title, noDrop }) => (
   <svg
     viewBox="10 10 566 538"
     role={title ? 'img' : undefined}
@@ -12,7 +12,7 @@ export const Mark = ({ style, title }) => (
     style={style}
   >
     <path className="ink" fillRule="evenodd" d={MARK_PATH} />
-    <circle className="drop" cx="277.5" cy="251.7" r="29.3" />
+    {!noDrop && <circle className="drop" cx="277.5" cy="251.7" r="29.3" />}
   </svg>
 );
 
@@ -57,9 +57,74 @@ export const Card = ({ eyebrow, title, flat, inverse, children }) => (
   </div>
 );
 
+const NOISE = '#%&$@*+=?/\\|<>~';
+const noisy = (text, k) =>
+  text
+    .split('')
+    .map((ch, i) => (/\s/.test(ch) || i / text.length < k ? ch : NOISE[Math.floor(Math.random() * NOISE.length)]))
+    .join('');
+
+/* Recorre los hijos y "destila" el texto: de ruido a letras, de izquierda a derecha (como las métricas). */
+const distill = (node, k) => {
+  if (typeof node === 'string') return noisy(node, k);
+  if (Array.isArray(node)) return Children.map(node, (child) => distill(child, k));
+  if (isValidElement(node) && node.props.children && typeof node.type === 'string' && !node.props.className?.includes('dv-dot')) {
+    return cloneElement(node, undefined, distill(node.props.children, k));
+  }
+  return node;
+};
+
+export const Heading = ({ as: Tag = 'h2', className, children, instant }) => {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(Boolean(instant));
+  const [k, setK] = useState(instant ? 1 : 0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (seen || !el) return undefined;
+    if (!('IntersectionObserver' in window)) {
+      setSeen(true);
+      setK(1);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSeen(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [seen]);
+
+  useEffect(() => {
+    if (!seen || k >= 1) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setK(1);
+      return undefined;
+    }
+    let t0 = null;
+    let raf;
+    const tick = (t) => {
+      if (t0 === null) t0 = t;
+      const p = Math.min(1, (t - t0) / 1100);
+      setK(p);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [seen]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const busy = seen && k < 1;
+  return (
+    <Tag ref={ref} className={cx('dvl-hl', seen && 'is-in', busy && 'is-noisy', className)}>
+      {busy ? distill(children, k) : children}
+    </Tag>
+  );
+};
+
 export const Cursor = () => <span className="dv-cursor" aria-hidden="true">_</span>;
 
-const NOISE = '#%&$@*+=?/\\|<>~';
 const scramble = (text, k) =>
   text
     .split('')
@@ -152,27 +217,53 @@ export const ProcessTimeline = ({ steps }) => (
           )}
           <h3 className="dv-h3">{step.title}</h3>
           <p className="dv-small">{step.text}</p>
+          {step.points && (
+            <ul className="dvl-process__points">
+              {step.points.map((point) => <li key={point} className="dv-small">{point}</li>)}
+            </ul>
+          )}
         </li>
       );
     })}
   </ol>
 );
 
-export const ServiceRow = ({ index, prefix = 'Lote', title, summary, tags, href = '#contacto' }) => (
-  <a href={href} className="dv-service">
-    <span className="dv-batch"><span>{prefix} <b>{String(index).padStart(2, '0')}</b></span></span>
-    <h3 className="dv-service__title">{title}</h3>
-    <div>
-      <p className="dv-small">{summary}</p>
-      {tags && (
-        <div className="dv-service__del">
-          {tags.map((tag) => <Chip key={tag} muted>{tag}</Chip>)}
-        </div>
-      )}
-    </div>
-    <span className="dv-service__arrow" aria-hidden="true">→</span>
-  </a>
-);
+export const ServiceRow = ({ index, prefix = 'Lote', title, summary, tags, href = '#contacto' }) => {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      setSeen(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSeen(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.25 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <a ref={ref} href={href} className={cx('dv-service dvl-service', seen && 'is-in')} style={{ '--i': index - 1 }}>
+      <span className="dv-batch"><span>{prefix} <b>{String(index).padStart(2, '0')}</b></span></span>
+      <h3 className="dv-service__title">{title}</h3>
+      <div>
+        <p className="dv-small">{summary}</p>
+        {tags && (
+          <div className="dv-service__del">
+            {tags.map((tag) => <Chip key={tag} muted>{tag}</Chip>)}
+          </div>
+        )}
+      </div>
+      <span className="dv-service__arrow" aria-hidden="true">→</span>
+    </a>
+  );
+};
 
 export const Field = ({ label, required, children, id }) => (
   <div className="dv-field">

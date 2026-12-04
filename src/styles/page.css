@@ -31,7 +31,7 @@
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Hero */
-.dvl-hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between; }
+.dvl-hero__row { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between; }
 .dvl-hero__main { flex: 999 1 560px; min-width: 0; }
 .dvl-hero__lead { max-width: 600px; margin-top: 40px; }
 .dvl-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -48,8 +48,6 @@
 /* Clientes */
 .dvl-clients { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid var(--line-strong); }
 .dvl-client { padding: 32px 24px 32px 0; border-bottom: 1px solid var(--line); }
-.dvl-client__logo { display: flex; align-items: center; height: 80px; width: fit-content; max-width: 100%; padding: 12px 20px; background: #0F0F0D; }
-.dvl-client__logo img { max-height: 48px; width: auto; max-width: 100%; object-fit: contain; }
 .dvl-client__name { margin-top: 12px; }
 
 /* Contacto */
@@ -120,10 +118,9 @@
 .dvl-hero__mark .dv-logo { font-size: clamp(72px, 22vw, 150px) !important; }
 @media (max-width: 899px) {
   .dv-section { padding: 64px 0; }
-  .dv-section--hero { padding-top: 40px; }
   .dv-section--flush { padding-top: 0; }
   .dv-title { margin-bottom: 40px; }
-  .dvl-hero { gap: 32px; }
+  .dvl-hero__row { gap: 32px; }
   .dvl-hero__mark { justify-content: flex-start; flex-basis: auto; }
   .dvl-chips { margin-top: 40px; }
   .dvl-footer__rule { margin-top: 64px; }
@@ -143,8 +140,158 @@
 }
 .dvl-menu { white-space: nowrap; }
 @media (max-width: 599px) {
-  .dvl-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .dvl-clients { grid-template-columns: minmax(0, 1fr); }
   .dvl-client { padding: 20px 0; }
-  .dvl-client__logo { width: 100%; height: 64px; padding: 10px 14px; justify-content: center; }
-  .dvl-client__logo img { max-height: 36px; }
 }
+
+/* Logos de clientes: máscara monocromática sin fondo, hereda el color del tema */
+.dvl-client__logo { display: block; height: var(--logo-h, 36px); aspect-ratio: var(--logo-ratio, 3); max-width: 100%; background-color: var(--ink); opacity: .85; transition: opacity var(--dv-dur) var(--dv-ease); -webkit-mask: var(--logo-src) no-repeat left center / contain; mask: var(--logo-src) no-repeat left center / contain; }
+.dvl-client:hover .dvl-client__logo { opacity: 1; }
+.dvl-client { display: grid; grid-template-rows: 72px auto; row-gap: 12px; align-items: center; }
+.dvl-client__name { margin-top: 0; }
+
+/* Experiencia */
+.dvl-exp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.dvl-exp__lead { max-width: 520px; margin-top: 24px; color: var(--ink-muted); }
+.dvl-exp__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.dvl-exp__item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.dvl-exp__body { display: flex; flex-direction: column; gap: 10px; }
+.dvl-exp__meta { color: var(--accent-ink); }
+@media (min-width: 960px) {
+  .dvl-exp { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 80px; align-items: start; }
+  .dvl-exp__intro { position: sticky; top: 112px; }
+}
+
+/* ---------- Hero: intro animada de las historias (serpentín → gota → revelación) ----------
+   Línea de tiempo: 0–.7s aparece el serpentín · .1–1.2s la gota se condensa · 1.2–1.75s cae ·
+   1.75–2.65s la gota se abre y revela el hero · 2.1s+ entra el contenido.
+   El estado base es el FINAL: sin animación (reduced motion) se ve el hero completo. */
+.dvl-stage { --mark: clamp(150px, min(32svh, 60vw), 320px); --fall-x: calc(50% + (.473 - .5) * var(--mark)); --land-y: 80%; position: relative; min-height: max(560px, calc(100svh - 72px)); display: flex; background: var(--paper); overflow: hidden; }
+.dvl-hero { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; padding: 56px 0 64px; background: var(--inverse); color: var(--on-inverse); animation: dvl-reveal .9s cubic-bezier(.2,0,0,1) 1.75s both; }
+.dvl-hero__inner { width: 100%; }
+.dvl-hero .dv-label--block { margin-bottom: 24px; }
+.dvl-hero .dv-display { color: var(--on-inverse); }
+.dvl-hero .dvl-hero__lead { color: var(--on-inverse); }
+.dvl-hero .dv-cursor { color: var(--accent-on-inverse); margin-left: .04em; }
+.dvl-hero .dv-chip { border-color: var(--on-inverse); color: var(--on-inverse); }
+.dv-root .dv-inverse .dv-btn--secondary { color: var(--on-inverse); border-color: var(--on-inverse); }
+.dv-root .dv-inverse .dv-btn--secondary:hover { background: var(--on-inverse); color: var(--inverse); }
+.dvl-hero .dv-logo { color: var(--on-inverse); }
+
+.dvl-intro { position: absolute; inset: 0; z-index: 1; background: var(--paper); color: var(--ink); visibility: hidden; animation: dvl-intro-life 2.9s linear both; }
+.dvl-intro__mark { position: absolute; left: 50%; top: 7%; width: var(--mark); height: calc(var(--mark) * 538 / 566); margin-left: calc(var(--mark) / -2); display: block; animation: dvl-mark .7s cubic-bezier(.2,0,0,1) both; }
+.dvl-intro__mark svg { width: 100%; height: 100%; }
+.dvl-intro__tag { position: absolute; left: 0; right: 0; top: calc(7% + var(--mark) * .95 + 28px); text-align: center; animation: dvl-tag 1.8s cubic-bezier(.2,0,0,1) both; }
+.dvl-intro__drop { position: absolute; left: var(--fall-x); top: calc(7% + var(--mark) * .449); width: calc(var(--mark) * .104); height: calc(var(--mark) * .104); margin: calc(var(--mark) * -.052) 0 0 calc(var(--mark) * -.052); border-radius: 999px; background: #E07B20; opacity: 0; animation: dvl-drop 2.1s linear both; }
+
+.dvl-rise { animation: dvl-rise .7s cubic-bezier(.2,0,0,1) var(--rise-delay, 2.1s) both; }
+@keyframes dvl-intro-life { 0%, 96% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes dvl-mark { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes dvl-tag { 0%, 30% { opacity: 0; transform: translateY(16px); } 60%, 100% { opacity: 1; transform: none; } }
+@keyframes dvl-drop {
+  0% { opacity: 0; transform: scale(.5); top: calc(7% + var(--mark) * .449); }
+  30% { opacity: 1; transform: scale(1); top: calc(7% + var(--mark) * .449); }
+  58% { opacity: 1; transform: scale(1.25); top: calc(7% + var(--mark) * .449); animation-timing-function: cubic-bezier(.4,0,1,1); }
+  84% { opacity: 1; transform: scale(.9, 1.4); top: var(--land-y); }
+  91% { opacity: 1; transform: scale(1.6, .6); top: var(--land-y); }
+  100% { opacity: 0; transform: scale(1.6, .6); top: var(--land-y); }
+}
+@keyframes dvl-reveal { from { clip-path: circle(0 at var(--fall-x) var(--land-y)); } to { clip-path: circle(160vmax at var(--fall-x) var(--land-y)); } }
+@keyframes dvl-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dvl-hero, .dvl-intro, .dvl-intro *, .dvl-rise { animation: none !important; } .dvl-intro { visibility: hidden; } }
+
+/* ---------- Títulos interactivos (como la lista de "Qué ofrecemos") ----------
+   Aparecen al entrar en pantalla; al pasar el cursor se desplazan y muestran el cursor de terminal. */
+.dvl-hl { opacity: 0; transform: translateY(28px); transition: opacity .6s var(--dv-ease), transform var(--dv-dur) var(--dv-ease); cursor: default; }
+.dvl-hl.is-in { opacity: 1; transform: none; }
+.dvl-hl.is-noisy { filter: blur(1.5px); }
+.dvl-hl::after { content: "_"; display: inline-block; margin-left: .06em; color: var(--accent); font-family: var(--dv-mono); font-weight: 600; opacity: 0; transition: opacity var(--dv-dur-fast) var(--dv-ease); }
+section:hover .dvl-hl.is-in::after, .dvl-hl:hover::after, .dvl-hl:active::after { opacity: 1; animation: dv-blink 1.06s steps(1) infinite; }
+.dv-inverse .dvl-hl::after { color: var(--accent-on-inverse); }
+.dvl-hero .dvl-hl::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .dvl-hl { opacity: 1; transform: none; transition: none; } }
+
+/* Logo del hero animado en bucle (serpentín que se desenrolla): el listón puede salir del recuadro del svg */
+.dvl-mark svg { overflow: visible; }
+.dvl-ribbon { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: butt; visibility: hidden; }
+.dvl-stats { padding-top: 96px; }
+@media (max-width: 760px) { .dvl-stats { padding-top: 64px; } }
+
+/* Cómo trabajamos: más detalle y confianza */
+.dvl-process__intro { max-width: 760px; margin: -32px 0 48px; }
+.dvl-process__points { list-style: none; margin: 8px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.dvl-process__points li { position: relative; padding-left: 20px; }
+.dvl-process__points li::before { content: "→"; position: absolute; left: 0; color: var(--accent-ink); font-family: var(--dv-mono); }
+.dv-process__step.is-final .dvl-process__points { border-top-color: var(--on-inverse-muted); }
+.dv-process__step.is-final .dvl-process__points li::before { color: var(--accent-on-inverse); }
+.dvl-process__promise { display: grid; gap: 16px; max-width: 820px; margin-top: 64px; padding-left: 24px; border-left: 4px solid var(--accent); }
+.dvl-process__promise .dv-lead { margin: 0; }
+@media (max-width: 760px) { .dvl-process__intro { margin-top: -16px; } .dvl-process__promise { margin-top: 40px; padding-left: 16px; } }
+
+/* Puntos de "Cómo trabajamos": al pasar el cursor se marcan con el acento */
+.dvl-process__points li { cursor: default; border-radius: var(--radius-xs); transition: color var(--dv-dur-fast) var(--dv-ease), background-color var(--dv-dur-fast) var(--dv-ease), box-shadow var(--dv-dur) var(--dv-ease); }
+.dvl-process__points li::before { transition: transform var(--dv-dur) var(--dv-ease), color var(--dv-dur-fast) var(--dv-ease); }
+.dvl-process__points li { padding: 6px 8px 6px 28px; margin: -6px -8px; }
+.dvl-process__points li::before { left: 8px; top: 6px; }
+.dvl-process__points li:hover, .dvl-process__points li:active { color: var(--accent-ink); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.dvl-process__points li:hover::before, .dvl-process__points li:active::before { transform: translateX(6px); color: var(--accent-ink); }
+.dv-process__step.is-final .dvl-process__points li:hover, .dv-process__step.is-final .dvl-process__points li:active { color: var(--accent-on-inverse); background: rgba(224, 123, 32, .14); }
+.dv-process__step.is-final .dvl-process__points li:hover::before { color: var(--accent-on-inverse); }
+@media (prefers-reduced-motion: reduce) { .dvl-process__points li, .dvl-process__points li::before { transition: none; } .dvl-process__points li:hover::before { transform: none; } }
+
+/* Qué ofrecemos: entra desde la izquierda y, al pasar el cursor, el acento barre la fila de izquierda a derecha */
+.dvl-service { position: relative; isolation: isolate; padding-left: 20px; padding-right: 20px; margin: 0 -20px; opacity: 0; transform: translateX(-56px); transition: opacity .6s var(--dv-ease), transform .7s var(--dv-ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.dvl-service.is-in { opacity: 1; transform: none; }
+.dvl-service::before { content: ""; position: absolute; inset: 0 0 -1px 0; z-index: -1; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.dvl-service.is-in:hover::before, .dvl-service.is-in:active::before, .dvl-service.is-in:focus-visible::before { transform: scaleX(1); }
+.dvl-service.is-in:hover, .dvl-service.is-in:active { transition-delay: 0s; }
+.dvl-service .dv-service__title, .dvl-service .dv-small, .dvl-service .dv-batch, .dvl-service .dv-batch b, .dvl-service .dv-service__arrow, .dvl-service .dv-chip { transition: color .25s ease .08s, border-color .25s ease .08s, transform var(--dv-dur) var(--dv-ease); }
+.dvl-service:hover .dv-service__title, .dvl-service:active .dv-service__title { transform: translateX(16px); }
+.dvl-service:hover .dv-service__arrow, .dvl-service:active .dv-service__arrow { transform: translateX(10px) rotate(-45deg); }
+.dvl-service:hover .dv-service__title, .dvl-service:hover .dv-small, .dvl-service:hover .dv-batch, .dvl-service:hover .dv-batch b, .dvl-service:hover .dv-batch span+span::before, .dvl-service:hover .dv-service__arrow,
+.dvl-service:active .dv-service__title, .dvl-service:active .dv-small, .dvl-service:active .dv-batch, .dvl-service:active .dv-batch b, .dvl-service:active .dv-service__arrow { color: var(--on-accent); }
+.dvl-service:hover .dv-chip, .dvl-service:active .dv-chip { color: var(--on-accent); border-color: var(--on-accent); }
+@media (max-width: 760px) { .dvl-service { padding-left: 12px; padding-right: 12px; margin: 0 -12px; transform: translateX(-32px); } }
+@media (prefers-reduced-motion: reduce) { .dvl-service { opacity: 1; transform: none; transition: none; } .dvl-service::before { transition: none; } .dvl-service:hover .dv-service__title, .dvl-service:hover .dv-service__arrow { transform: none; } }
+
+/* Clientes: logo centrado respecto al ramo que está debajo */
+.dvl-client { justify-items: center; text-align: center; }
+.dvl-client__logo { margin: 0 auto; -webkit-mask-position: center; mask-position: center; }
+.dvl-client__name { text-align: center; }
+
+/* Por qué elegirnos: la gota recorre el serpentín y activa cada paso */
+.dvl-drip { margin: 0 0 56px; padding: 8px 0; }
+.dvl-drip__label { margin: 0 0 8px; }
+.dvl-drip__body { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 24px; }
+.dvl-drip__svg { grid-column: 1; grid-row: 1 / span 3; width: 120px; height: 360px; overflow: visible; }
+.dvl-drip__base { fill: none; stroke: var(--line); stroke-width: 2; }
+.dvl-drip__trail { fill: none; stroke: var(--accent); stroke-width: 2; }
+.dvl-drip__node { fill: var(--paper); stroke: var(--ink-subtle); stroke-width: 2; transition: fill .3s ease, stroke .3s ease; }
+.dvl-drip__node.is-on { fill: var(--accent); stroke: var(--accent); }
+.dvl-drip__ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.dvl-drip__ring.is-on { animation: dvl-ring .9s ease-out; }
+@keyframes dvl-ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+.dvl-drip__drop { fill: var(--accent); }
+.dvl-drip__step { white-space: nowrap; grid-column: 2; height: 120px; display: flex; flex-direction: column; justify-content: center; gap: 6px; opacity: .5; transition: opacity .5s ease; }
+.dvl-drip__step.is-on { opacity: 1; }
+.dvl-drip__step .dv-label { margin: 0; }
+.dvl-drip__phrase { margin: 0; font-weight: 700; font-size: clamp(24px, 4vw, 40px); letter-spacing: -.04em; line-height: 1; transform: translateY(8px); transition: transform .5s var(--dv-ease), color .4s ease; color: var(--ink-subtle); }
+.dvl-drip__step.is-on .dvl-drip__phrase { transform: none; color: var(--ink); }
+@media (max-width: 760px) { .dvl-drip { padding: 8px 0; margin-bottom: 32px; } .dvl-drip__body { grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px; } .dvl-drip__svg { width: 96px; } }
+@media (prefers-reduced-motion: reduce) { .dvl-drip__step, .dvl-drip__phrase { transition: none; } .dvl-drip__ring.is-on { animation: none; } }
+.dvl-contact__title.dvl-hl::after { display: none; }
+
+/* Por qué elegirnos: título a la izquierda, serpentín a la derecha, tarjetas debajo */
+.dvl-why__top { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; margin-bottom: 56px; }
+.dvl-why__top .dv-title { margin: 0; }
+.dvl-why__top .dvl-drip { margin: 0; justify-self: start; }
+.dvl-drip__phrase { font-size: clamp(22px, 3.2vw, 34px); }
+@media (min-width: 900px) { .dvl-why__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } .dvl-why__top .dvl-drip { justify-self: end; } }
+
+/* Ancho fijo: el texto real reserva el espacio y el ofuscado se recorta, así nada rebota al cambiar de caracteres */
+.dvl-drip__slot { position: relative; display: block; }
+.dvl-drip__sizer { display: block; visibility: hidden; white-space: nowrap; }
+.dvl-drip__live { position: absolute; inset: 0; overflow: hidden; white-space: nowrap; }
+
+/* Clientes: 1 por fila en móvil, 2 en tablet */
+@media (min-width: 600px) and (max-width: 899px) { .dvl-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } }

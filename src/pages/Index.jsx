@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import { Stats } from '@/components/Stats';
 import { Story } from '@/components/Story';
 import { Process } from '@/components/Process';
 import { Services } from '@/components/Services';
 import { Why } from '@/components/Why';
+import { Experience } from '@/components/Experience';
 import { Clients } from '@/components/Clients';
 import { Contact } from '@/components/Contact';
 import { content } from '@/lib/content';
@@ -85,8 +85,9 @@ const Index = () => {
       )}
       <main>
         <Hero t={{ ...t.hero }} />
-        <Stats t={t.stats} />
+        {/* <Stats t={t.stats} /> — oculta por ahora, el componente se conserva */}
         <Story t={t.story} />
+        <Experience t={t.experience} />
         <Process t={t.process} />
         <Services t={t.services} batchPrefix={language === 'es' ? 'Lote' : 'Batch'} />
         <Why t={t.why} />

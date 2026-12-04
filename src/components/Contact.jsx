@@ -1,4 +1,4 @@
-import { Button, Cursor, Field, Label, Logo } from '@/components/dv';
+import { Button, Cursor, Field, Heading, Label, Logo } from '@/components/dv';
 
 const FORM_ACTION = 'https://formsubmit.co/contacto@devstilando.com';
 const FORM_SUBJECT = 'Contacto devstilando.com';
@@ -12,7 +12,7 @@ export const Contact = ({ t, footer }) => {
     <section id="contacto" className="dv-section dv-inverse">
       <div className="dv-container">
         <Label tone="accent">{t.label}</Label>
-        <h2 className="dv-display dvl-contact__title">{t.title}<Cursor /></h2>
+        <Heading className="dv-display dvl-contact__title">{t.title}<Cursor /></Heading>
 
         <div className="dvl-contact__body">
           <div className="dvl-contact__info">
