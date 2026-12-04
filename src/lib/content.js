@@ -10,6 +10,7 @@ export const content = {
     ],
     ui: { talk: 'Hablemos →', menu: 'Menú', close: 'Cerrar menú', light: '◑ Claro', dark: '◐ Oscuro', home: 'Devstilando, ir al inicio' },
     hero: {
+      tag: 'Tecnología destilada',
       eyebrow: 'Consultoría cloud · AWS · GCP · Azure · CDMX',
       title1: 'Tecnología',
       title2: 'destilada',
@@ -20,9 +21,12 @@ export const content = {
     },
     stats: {
       label: 'Nuestra trayectoria',
+      title: 'Experiencia que se mide',
       items: [
         { value: '10', unit: '+', label: 'Años ayudando a negocios' },
         { value: '3', unit: '', label: 'Nubes · AWS · GCP · Azure' },
+        { value: '100', unit: '%', label: 'Profesionales certificados' },
+        { value: '4', unit: '', label: 'Clientes de referencia · finanzas, transporte y ciberseguridad' },
       ],
     },
     story: {
@@ -37,11 +41,34 @@ export const content = {
     process: {
       label: 'Cómo trabajamos',
       title: 'De mucho ruido a una sola esencia.',
+      intro: 'En Devstilando entendemos tus procesos, tus flujos y tus necesidades antes de proponer nada. No hacemos lo que quieres: hacemos lo que necesitas. Así sabes en todo momento qué sigue, por qué y con quién hablas.',
       steps: [
-        { stage: 'Mezcla', title: 'Entendemos tu complejidad.', text: 'Revisamos tu nube, tus sistemas y tus procesos tal como están hoy.', density: 1 },
-        { stage: 'Destilación', title: 'Separamos lo esencial.', text: 'Elegimos el proveedor, la arquitectura y las prácticas que de verdad necesitas.', density: 0.5 },
-        { stage: 'Esencia', title: 'Te entregamos lo simple.', text: 'Tecnología segura, eficiente y fácil de usar, que crece contigo.', density: 0.1 },
+        {
+          stage: 'Mezcla',
+          title: 'Entendemos tu complejidad.',
+          text: 'Empezamos escuchando. Antes de tocar nada, conocemos cómo opera tu negocio hoy: qué sistemas usas, cómo fluye la información y dónde duele.',
+          points: ['Sesión de descubrimiento con las personas que usan los sistemas, no solo con TI.', 'Revisión de tu nube, tus cuentas, tus costos y tus procesos tal como están.', 'Mapa claro de riesgos y oportunidades, explicado sin tecnicismos.'],
+          density: 1,
+        },
+        {
+          stage: 'Destilación',
+          title: 'Separamos lo esencial.',
+          text: 'Con el panorama completo, separamos lo que de verdad necesitas de lo que solo suma ruido, y te lo proponemos con razones, no con modas.',
+          points: ['Elegimos proveedor, arquitectura y prácticas según tu caso, no según lo que está de moda.', 'Propuesta con alcance, tiempos y costos claros, sin letras chiquitas.', 'Te decimos también lo que no necesitas, aunque eso nos deje menos trabajo.'],
+          density: 0.5,
+        },
+        {
+          stage: 'Esencia',
+          title: 'Te entregamos lo simple.',
+          text: 'Implementamos con profesionales certificados y te acompañamos hasta que todo funcione, sea seguro y tu equipo lo sienta fácil de usar.',
+          points: ['Implementación por etapas, con avances que puedes ver y validar.', 'Documentación y capacitación para que tu equipo no dependa de nadie.', 'Acompañamiento continuo: la solución crece contigo.'],
+          density: 0.1,
+        },
       ],
+      promise: {
+        title: 'Confía en que podemos darte una buena solución.',
+        text: 'Más de 10 años resolviendo problemas reales nos enseñaron que la mejor solución casi nunca es la más grande, sino la correcta. Esa es nuestra forma de trabajar y nuestro compromiso contigo.',
+      },
     },
     services: {
       label: 'Qué ofrecemos',
@@ -50,27 +77,47 @@ export const content = {
         { title: 'Servicios en la nube', summary: 'Hay más de un proveedor: te ayudamos a escoger el mejor para ti, y nos adaptamos si ya usas alguno.', tags: ['AWS', 'GCP', 'Azure'] },
         { title: 'Revisión de tu nube', summary: 'Auditorías de seguridad para cumplir certificaciones, normas y políticas. Dale confianza a tus clientes.', tags: ['ISO 27001', 'SOC 1/2'] },
         { title: 'Proyectos a tu medida', summary: 'Creamos herramientas adaptadas a lo que tu negocio necesita.' },
-        { title: 'Actualización de sistemas', summary: 'Llevamos tus aplicaciones actuales a plataformas más sencillas y confiables.' },
+        { title: 'Optimización de costos y auditorías', summary: 'Revisamos tu consumo en la nube, eliminamos el desperdicio y auditamos tu arquitectura para que pagues solo por lo que necesitas.', tags: ['FinOps', 'Auditoría'] },
         { title: 'Buenas prácticas', summary: 'Te guiamos paso a paso para mejorar tus procesos de desarrollo.' },
       ],
     },
     why: {
       label: 'Por qué elegirnos',
-      title: 'La tecnología debería ser sencilla.',
+      title: 'La tecnología debería...',
+      translate: {
+        label: 'Traducimos lo complejo',
+        steps: [
+          { stage: 'Mezcla', phrase: 'Traducimos por ti.' },
+          { stage: 'Destilación', phrase: 'Ves lo que no veías.' },
+          { stage: 'Esencia', phrase: 'Lo complejo, simple.' },
+        ],
+      },
       items: [
-        { title: 'Segura', text: 'La seguridad es parte del diseño, no un añadido.' },
-        { title: 'Eficiente', text: 'Pagas por lo que usas y usas lo que necesitas.' },
-        { title: 'Crece contigo', text: 'Bases que escalan sin tener que rehacerlas.' },
-        { title: 'Fácil de usar', text: 'Si es complejo de operar, todavía no está destilado.' },
+        { title: 'Ser segura', text: 'La seguridad es parte del diseño desde el primer día, no un añadido de último momento. Protegemos tus datos, tus accesos y tu operación para que puedas dormir tranquilo.' },
+        { title: 'Ser eficiente', text: 'Pagas por lo que usas y usas lo que necesitas. Quitamos lo que sobra y ajustamos lo que queda para que tu inversión rinda más cada mes.' },
+        { title: 'Crecer contigo', text: 'Construimos bases que escalan sin tener que rehacerlas. Lo que hoy resuelve tu negocio sigue funcionando cuando tu equipo, tus clientes y tus retos se hacen más grandes.' },
+        { title: 'Ser fácil de usar', text: 'Si es complejo de operar, todavía no está destilado. Buscamos que tu equipo entienda y maneje cada solución sin depender de manuales interminables ni de expertos.' },
       ],
+    },
+    experience: {
+      label: 'Nuestra experiencia',
+      title: 'Solo colaboran con Devstilando quienes dominan su oficio.',
+      lead: 'Cada proyecto lo trabaja gente que ya hizo esto antes. No improvisamos con tu infraestructura.',
+      items: [
+        { title: 'Profesionales certificados', meta: 'AWS · GCP · Azure', text: 'Quienes se suman al equipo cuentan con certificaciones vigentes en las plataformas y prácticas con las que trabajan.' },
+        { title: 'Alta experiencia en su área', meta: 'Nube · Seguridad · Desarrollo', text: 'Años de práctica real en producción, no solo teoría: cada especialista responde en lo que mejor conoce.' },
+        { title: 'Colaboración selectiva', meta: 'Cero relleno', text: 'Preferimos un equipo pequeño y sólido que uno grande y genérico. Quien trabaja contigo es quien sabe hacerlo.' },
+      ],
+      chips: ['Certificados', 'Experimentados', 'Especialistas'],
     },
     clients: {
       label: 'Nuestros clientes · Empresas que usan nuestra tecnología',
+      title: 'Donde la nube no puede fallar, ahí estamos',
       items: [
-        { name: 'BBVA', sector: 'Servicios financieros', logo: '/images/bbva.png' },
-        { name: 'Minu', sector: 'Servicios financieros', logo: '/images/minu.png' },
-        { name: 'Traxi', sector: 'Transporte de personal', logo: '/images/traxi.svg' },
-        { name: 'Reddot', sector: 'Ciberseguridad', logo: '/images/reddot.png' },
+        { name: 'BBVA', sector: 'Servicios financieros', logo: '/images/clients/bbva.png', height: 34, ratio: 532 / 160 },
+        { name: 'Minu', sector: 'Servicios financieros', logo: '/images/clients/minu.png', height: 30, ratio: 448 / 86 },
+        { name: 'Traxi', sector: 'Transporte de personal', logo: '/images/clients/traxi.svg', height: 44, ratio: 159 / 56 },
+        { name: 'Reddot', sector: 'Ciberseguridad', logo: '/images/clients/reddot.png', height: 60, ratio: 149 / 160 },
       ],
     },
     contact: {
@@ -86,7 +133,7 @@ export const content = {
         emailPh: 'tu@empresa.com',
         service: '¿En qué te ayudamos?',
         servicePh: 'Elige una solución',
-        options: ['Servicios en la nube', 'Revisión de tu nube', 'Proyectos a tu medida', 'Actualización de sistemas', 'Buenas prácticas', 'Aún no lo sé'],
+        options: ['Servicios en la nube', 'Revisión de tu nube', 'Proyectos a tu medida', 'Optimización de costos y auditorías', 'Buenas prácticas', 'Aún no lo sé'],
         message: 'Tu mensaje',
         messagePh: 'Cuéntanos qué necesitas: tu nube actual, tu equipo y qué te gustaría mejorar.',
         submit: 'Enviar mensaje →',
@@ -116,6 +163,7 @@ export const content = {
     ],
     ui: { talk: "Let's talk →", menu: 'Menu', close: 'Close menu', light: '◑ Light', dark: '◐ Dark', home: 'Devstilando, go to top' },
     hero: {
+      tag: 'Distilled technology',
       eyebrow: 'Cloud consulting · AWS · GCP · Azure · CDMX',
       title1: 'Distilled',
       title2: 'technology',
@@ -126,9 +174,12 @@ export const content = {
     },
     stats: {
       label: 'Our journey',
+      title: 'Experience you can measure',
       items: [
         { value: '10', unit: '+', label: 'Years supporting businesses' },
         { value: '3', unit: '', label: 'Clouds · AWS · GCP · Azure' },
+        { value: '100', unit: '%', label: 'Certified professionals' },
+        { value: '4', unit: '', label: 'Reference clients · finance, transport and cybersecurity' },
       ],
     },
     story: {
@@ -143,11 +194,34 @@ export const content = {
     process: {
       label: 'How we work',
       title: 'From a lot of noise to a single essence.',
+      intro: 'At Devstilando we understand your processes, your flows and your needs before proposing anything. We don\'t do what you want: we do what you need. That way you always know what comes next, why, and who you are talking to.',
       steps: [
-        { stage: 'Mixture', title: 'We understand your complexity.', text: 'We review your cloud, your systems and your processes as they are today.', density: 1 },
-        { stage: 'Distillation', title: 'We separate the essential.', text: 'We pick the provider, the architecture and the practices you really need.', density: 0.5 },
-        { stage: 'Essence', title: 'We hand you the simple.', text: 'Secure, efficient and easy-to-use technology that grows with you.', density: 0.1 },
+        {
+          stage: 'Mixture',
+          title: 'We understand your complexity.',
+          text: 'We start by listening. Before touching anything, we learn how your business runs today: which systems you use, how information flows and where it hurts.',
+          points: ['Discovery session with the people who use the systems, not just IT.', 'Review of your cloud, accounts, costs and processes as they are.', 'A clear map of risks and opportunities, explained without jargon.'],
+          density: 1,
+        },
+        {
+          stage: 'Distillation',
+          title: 'We separate the essential.',
+          text: 'With the full picture, we separate what you truly need from what only adds noise, and we propose it with reasons, not trends.',
+          points: ['We choose provider, architecture and practices for your case, not for what is fashionable.', 'A proposal with clear scope, timeline and cost, no fine print.', 'We also tell you what you do not need, even if it means less work for us.'],
+          density: 0.5,
+        },
+        {
+          stage: 'Essence',
+          title: 'We hand you the simple.',
+          text: 'We implement with certified professionals and stay with you until everything works, is secure and your team finds it easy to use.',
+          points: ['Staged implementation, with progress you can see and validate.', 'Documentation and training so your team never depends on anyone.', 'Ongoing support: the solution grows with you.'],
+          density: 0.1,
+        },
       ],
+      promise: {
+        title: 'Trust that we can give you a good solution.',
+        text: 'More than 10 years solving real problems taught us that the best solution is rarely the biggest one, but the right one. That is how we work and our commitment to you.',
+      },
     },
     services: {
       label: 'What we offer',
@@ -156,27 +230,47 @@ export const content = {
         { title: 'Cloud services', summary: 'There is more than one provider: we help you choose the best one for you, and we adapt if you already use one.', tags: ['AWS', 'GCP', 'Azure'] },
         { title: 'Cloud review', summary: 'Security audits to meet certifications, standards and policies. Give your clients confidence.', tags: ['ISO 27001', 'SOC 1/2'] },
         { title: 'Tailored projects', summary: 'We build tools designed specifically for what your business needs.' },
-        { title: 'System updates', summary: 'We move your existing apps to simpler, more reliable platforms.' },
+        { title: 'Cost optimization and audits', summary: 'We review your cloud spend, cut waste and audit your architecture so you only pay for what you need.', tags: ['FinOps', 'Audit'] },
         { title: 'Best practices', summary: 'We guide you step by step to improve your development processes.' },
       ],
     },
     why: {
       label: 'Why choose us',
-      title: 'Technology should be simple.',
+      title: 'Technology should...',
+      translate: {
+        label: 'We translate the complex',
+        steps: [
+          { stage: 'Mixture', phrase: 'We translate for you.' },
+          { stage: 'Distillation', phrase: 'You see the unseen.' },
+          { stage: 'Essence', phrase: 'Complex, made simple.' },
+        ],
+      },
       items: [
-        { title: 'Secure', text: 'Security is part of the design, not an add-on.' },
-        { title: 'Efficient', text: 'You pay for what you use and use what you need.' },
-        { title: 'Grows with you', text: 'Foundations that scale without being rebuilt.' },
-        { title: 'Easy to use', text: "If it is complex to operate, it is not distilled yet." },
+        { title: 'Be secure', text: 'Security is part of the design from day one, not a last-minute add-on. We protect your data, your access and your operation so you can rest easy.' },
+        { title: 'Be efficient', text: 'You pay for what you use and use what you need. We remove what is extra and tune what remains so your investment goes further every month.' },
+        { title: 'Grow with you', text: 'We build foundations that scale without being rebuilt. What solves your business today keeps working as your team, your customers and your challenges grow.' },
+        { title: 'Be easy to use', text: 'If it is complex to operate, it is not distilled yet. We make sure your team understands and handles every solution without endless manuals or depending on experts.' },
       ],
+    },
+    experience: {
+      label: 'Our experience',
+      title: 'Only people who master their craft work with Devstilando.',
+      lead: 'Every project is handled by people who have done this before. We do not improvise with your infrastructure.',
+      items: [
+        { title: 'Certified professionals', meta: 'AWS · GCP · Azure', text: 'Everyone who joins the team holds current certifications on the platforms and practices they work with.' },
+        { title: 'Deep experience in their field', meta: 'Cloud · Security · Development', text: 'Years of real production practice, not just theory: each specialist answers for what they know best.' },
+        { title: 'Selective collaboration', meta: 'No filler', text: 'We prefer a small, solid team over a large, generic one. The person working with you is the one who knows how to do it.' },
+      ],
+      chips: ['Certified', 'Experienced', 'Specialists'],
     },
     clients: {
       label: 'Our clients · Companies using our technology',
+      title: "Where the cloud can't fail, we're already there",
       items: [
-        { name: 'BBVA', sector: 'Financial services', logo: '/images/bbva.png' },
-        { name: 'Minu', sector: 'Financial services', logo: '/images/minu.png' },
-        { name: 'Traxi', sector: 'Staff transportation', logo: '/images/traxi.svg' },
-        { name: 'Reddot', sector: 'Cybersecurity', logo: '/images/reddot.png' },
+        { name: 'BBVA', sector: 'Financial services', logo: '/images/clients/bbva.png', height: 34, ratio: 532 / 160 },
+        { name: 'Minu', sector: 'Financial services', logo: '/images/clients/minu.png', height: 30, ratio: 448 / 86 },
+        { name: 'Traxi', sector: 'Staff transportation', logo: '/images/clients/traxi.svg', height: 44, ratio: 159 / 56 },
+        { name: 'Reddot', sector: 'Cybersecurity', logo: '/images/clients/reddot.png', height: 60, ratio: 149 / 160 },
       ],
     },
     contact: {
@@ -192,7 +286,7 @@ export const content = {
         emailPh: 'you@company.com',
         service: 'How can we help?',
         servicePh: 'Choose a solution',
-        options: ['Cloud services', 'Cloud review', 'Tailored projects', 'System updates', 'Best practices', "I don't know yet"],
+        options: ['Cloud services', 'Cloud review', 'Tailored projects', 'Cost optimization and audits', 'Best practices', "I don't know yet"],
         message: 'Your message',
         messagePh: 'Tell us what you need: your current cloud, your team and what you would like to improve.',
         submit: 'Send message →',
